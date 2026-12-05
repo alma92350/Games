@@ -1,0 +1,225 @@
+{
+  "owner": "alma92350",
+  "ltpBase": "https://ltp.ovh",
+  "games": [
+    {
+      "id": "sixthsky",
+      "title": "SixthSky",
+      "source": "github",
+      "repo": "SixthSky",
+      "icon": "🌌",
+      "tags": [
+        "space"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-11-29",
+      "play": "https://alma92350.github.io/SixthSky/"
+    },
+    {
+      "id": "ironvanguard",
+      "title": "IronVanguard",
+      "source": "github",
+      "repo": "IronVanguard",
+      "icon": "🛡️",
+      "tags": [
+        "strategy"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-11-28",
+      "play": "https://alma92350.github.io/IronVanguard/"
+    },
+    {
+      "id": "datacentermania",
+      "title": "DataCenterMania",
+      "source": "github",
+      "repo": "DataCenterMania",
+      "icon": "🖥️",
+      "tags": [
+        "management"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-11-28",
+      "play": "https://alma92350.github.io/DataCenterMania/"
+    },
+    {
+      "id": "sewingfactorymania",
+      "title": "SewingFactoryMania",
+      "source": "github",
+      "repo": "SewingFactoryMania",
+      "icon": "🧵",
+      "tags": [
+        "management"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-11-22",
+      "play": "https://alma92350.github.io/SewingFactoryMania/"
+    },
+    {
+      "id": "megabonk",
+      "title": "Megabonk",
+      "source": "github",
+      "repo": "megabonk",
+      "icon": "💥",
+      "tags": [
+        "action"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-10-01",
+      "play": "https://alma92350.github.io/megabonk/"
+    },
+    {
+      "id": "spacecities",
+      "title": "SpaceCities",
+      "source": "github",
+      "repo": "SpaceCities",
+      "icon": "🏙️",
+      "tags": [
+        "space",
+        "management"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-09-12",
+      "play": "https://alma92350.github.io/SpaceCities/"
+    },
+    {
+      "id": "3d-spaceexploration-rts",
+      "title": "3D Space Exploration RTS",
+      "source": "github",
+      "repo": "3D-SpaceExploration-RTS",
+      "icon": "🛰️",
+      "tags": [
+        "space",
+        "strategy",
+        "3d"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-08-16",
+      "play": "https://alma92350.github.io/3D-SpaceExploration-RTS/"
+    },
+    {
+      "id": "spaceexploration-rts",
+      "title": "Space Exploration RTS",
+      "source": "github",
+      "repo": "SpaceExploration-RTS",
+      "icon": "🚀",
+      "tags": [
+        "space",
+        "strategy"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-08-15",
+      "play": "https://alma92350.github.io/SpaceExploration-RTS/"
+    },
+    {
+      "id": "spaceexploration",
+      "title": "Space Exploration",
+      "source": "github",
+      "repo": "SpaceExploration",
+      "icon": "🪐",
+      "tags": [
+        "space"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-07-17",
+      "play": "https://alma92350.github.io/SpaceExploration/"
+    },
+    {
+      "id": "memory",
+      "title": "Memory",
+      "source": "github",
+      "repo": "Memory",
+      "icon": "🃏",
+      "tags": [
+        "puzzle",
+        "classic"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-06-06",
+      "play": "https://alma92350.github.io/Memory/"
+    },
+    {
+      "id": "astroid",
+      "title": "Astroid",
+      "source": "github",
+      "repo": "Astroid",
+      "icon": "☄️",
+      "tags": [
+        "arcade",
+        "classic"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-06-06",
+      "play": "https://alma92350.github.io/Astroid/"
+    },
+    {
+      "id": "doom",
+      "title": "Doom",
+      "source": "github",
+      "repo": "doom",
+      "icon": "👹",
+      "tags": [
+        "action",
+        "3d"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-06-05",
+      "play": "https://alma92350.github.io/doom/"
+    },
+    {
+      "id": "breakout",
+      "title": "Breakout",
+      "source": "github",
+      "repo": "Breakout",
+      "icon": "🧱",
+      "tags": [
+        "arcade",
+        "classic"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-06-05",
+      "play": "https://alma92350.github.io/Breakout/"
+    },
+    {
+      "id": "spaceinvador",
+      "title": "Space Invador",
+      "source": "github",
+      "repo": "SpaceInvador",
+      "icon": "👾",
+      "tags": [
+        "arcade",
+        "classic"
+      ],
+      "version": "1.0.0",
+      "desc": "Edit me: one-line description.",
+      "status": "beta",
+      "updated": "2026-06-05",
+      "play": "https://alma92350.github.io/SpaceInvador/"
+    }
+  ]
+}

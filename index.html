@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Games Hub</title>
+<meta name="theme-color" content="#0b0d17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/icon.svg" alt="" width="36" height="36"><h1>Games Hub</h1></div>
+  <div class="actions">
+    <button id="markSeen" class="ghost" hidden>Mark all as seen</button>
+    <button id="install" class="primary" hidden>Install app</button>
+  </div>
+</header>
+<main>
+  <section id="whatsnew" class="whatsnew" hidden></section>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search games, tags…" autocomplete="off" aria-label="Search">
+    <div id="sources" class="chips" role="group" aria-label="Source"></div>
+    <div id="tags" class="chips" role="group" aria-label="Tags"></div>
+    <select id="sort" aria-label="Sort">
+      <option value="recent">Recently updated</option>
+      <option value="az">A → Z</option>
+      <option value="new">New first</option>
+    </select>
+  </div>
+  <p id="status" class="status"></p>
+  <div id="grid" class="grid"></div>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
