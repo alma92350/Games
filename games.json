@@ -220,6 +220,19 @@
       "status": "beta",
       "updated": "2026-06-05",
       "play": "https://alma92350.github.io/SpaceInvador/"
+    },
+    {
+      "id": "ridgewatch",
+      "title": "RidgeWatch",
+      "source": "github",
+      "repo": "RidgeWatch",
+      "icon": "⛰️",
+      "tags": [],
+      "version": "1.0.0",
+      "status": "beta",
+      "updated": "2026-12-05",
+      "desc": "Edit me: one-line description.",
+      "play": "https://alma92350.github.io/RidgeWatch/"
     }
   ]
 }
