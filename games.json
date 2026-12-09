@@ -266,6 +266,22 @@
       "desc": "Edit me: one-line description.",
       "play": "https://alma92350.github.io/Snake3D/",
       "added": "2026-12-09"
+    },
+    {
+      "id": "hopper",
+      "title": "Hopper",
+      "source": "github",
+      "repo": "Hopper",
+      "icon": "🐸",
+      "tags": [
+        "arcade"
+      ],
+      "version": "1.0.0",
+      "status": "beta",
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "desc": "Edit me: one-line description.",
+      "play": "https://alma92350.github.io/Hopper/"
     }
   ]
 }
