@@ -232,7 +232,8 @@
       "status": "beta",
       "updated": "2026-12-05",
       "desc": "Edit me: one-line description.",
-      "play": "https://alma92350.github.io/RidgeWatch/"
+      "play": "https://alma92350.github.io/RidgeWatch/",
+      "added": "2026-12-05"
     },
     {
       "id": "mobrush",
@@ -245,7 +246,8 @@
       "status": "beta",
       "updated": "2026-12-08",
       "desc": "Mob survival arcade game",
-      "play": "https://alma92350.github.io/MobRush/"
+      "play": "https://alma92350.github.io/MobRush/",
+      "added": "2026-12-08"
     },
     {
       "id": "snake3d",
@@ -262,7 +264,8 @@
       "status": "beta",
       "updated": "2026-12-09",
       "desc": "Edit me: one-line description.",
-      "play": "https://alma92350.github.io/Snake3D/"
+      "play": "https://alma92350.github.io/Snake3D/",
+      "added": "2026-12-09"
     }
   ]
 }

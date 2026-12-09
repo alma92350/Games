@@ -22,6 +22,7 @@ function lastUpdate(g) {
   const live = g.repo && gh[g.repo] ? gh[g.repo].slice(0, 10) : null;
   return [g.updated, live].filter(Boolean).sort().pop() || null;
 }
+const isRecent = g => g.added && Date.now() - new Date(g.added) < 14 * 864e5;
 const sig = g => `${g.version || ''}|${lastUpdate(g) || ''}`;
 function fmtDate(d) {
   if (!d) return '—';
@@ -46,9 +47,12 @@ async function fetchGitHub() {
   } catch { gh = c ? c.map : {}; }
 }
 
+function persist() { // share 'seen' with the service worker (it cannot read localStorage)
+  if (window.caches) caches.open('hub-state').then(c => c.put('state.json', new Response(JSON.stringify({ seen })))).catch(() => {});
+}
 function markSeen(ids) {
   games.filter(g => !ids || ids.includes(g.id)).forEach(g => seen[g.id] = sig(g));
-  save(LS.seen, seen); render(); badge();
+  save(LS.seen, seen); persist(); render(); badge();
 }
 function badge() {
   const n = games.filter(flag).length;
@@ -99,8 +103,8 @@ async function init() {
   await fetchGitHub();
   const first = load(LS.seen, null) === null;
   seen = load(LS.seen, {});
-  if (first) games.forEach(g => seen[g.id] = sig(g)); // first visit: baseline, nothing flagged
-  save(LS.seen, seen);
+  if (first) games.forEach(g => { if (!isRecent(g)) seen[g.id] = sig(g); }); // first visit: baseline, except games added in the last 14 days
+  save(LS.seen, seen); persist();
   chips($('#sources'), [...new Set(games.map(g => g.source))], 'src');
   chips($('#tags'), [...new Set(games.flatMap(g => g.tags || []))].sort(), 'tag');
   $('#q').oninput = e => { state.q = e.target.value; render(); };
@@ -109,6 +113,33 @@ async function init() {
   document.body.addEventListener('click', e => { const a = e.target.closest('[data-id]'); if (a) setTimeout(() => markSeen([a.dataset.id]), 300); });
   render(); badge();
 }
+async function refresh() {
+  try {
+    const before = new Set(games.filter(flag).map(g => g.id + sig(g)));
+    cfg = await (await fetch('games.json', { cache: 'no-store' })).json();
+    games = cfg.games; await fetchGitHub();
+    render(); badge();
+    const fresh = games.filter(g => flag(g) && !before.has(g.id + sig(g)));
+    if (fresh.length) announce(fresh);
+  } catch {}
+}
+function announce(list) {
+  const txt = list.map(g => (flag(g) === 'new' ? 'New game: ' : 'Updated: ') + g.title).join(' · ');
+  const t = $('#toast'); t.hidden = false; t.textContent = '🎮 ' + txt; setTimeout(() => t.hidden = true, 8000);
+  if ('Notification' in window && Notification.permission === 'granted')
+    navigator.serviceWorker.ready.then(r => r.showNotification('Games Hub', { body: txt, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'games-hub' }));
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+setInterval(() => { if (!document.hidden) refresh(); }, 10 * 6e4);
+$('#notify').onclick = async () => {
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') return announce([{ title: 'notifications are blocked in browser settings' }]);
+  const r = await navigator.serviceWorker.ready;
+  try { await r.periodicSync.register('check-games', { minInterval: 6 * 36e5 }); } catch {}
+  persist(); $('#notify').hidden = true;
+  const t = $('#toast'); t.hidden = false; t.textContent = '🔔 Notifications on'; setTimeout(() => t.hidden = true, 4000);
+};
+if (!('Notification' in window) || Notification.permission !== 'default') $('#notify').hidden = true;
 init().catch(() => { $('#status').textContent = 'Could not load games.json'; });
 
 // PWA
