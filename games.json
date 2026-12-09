@@ -246,6 +246,23 @@
       "updated": "2026-12-08",
       "desc": "Mob survival arcade game",
       "play": "https://alma92350.github.io/MobRush/"
+    },
+    {
+      "id": "snake3d",
+      "title": "Snake 3D",
+      "source": "github",
+      "repo": "Snake3D",
+      "icon": "🐍",
+      "tags": [
+        "arcade",
+        "3d",
+        "classic"
+      ],
+      "version": "1.0.0",
+      "status": "beta",
+      "updated": "2026-12-09",
+      "desc": "Edit me: one-line description.",
+      "play": "https://alma92350.github.io/Snake3D/"
     }
   ]
 }
