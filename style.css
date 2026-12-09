@@ -44,3 +44,6 @@ input[type=search]{flex:1 1 220px;min-width:0}
 .stretch{position:absolute;inset:0;z-index:1}
 .src-link{z-index:3!important}
 [hidden]{display:none!important}
+.more{position:relative;z-index:3;align-self:flex-start;padding:2px 10px;font-size:.78rem;background:transparent;color:var(--acc)}
+.blurb{font-size:.84rem;color:var(--mute);line-height:1.5}
+.grid{align-items:start}

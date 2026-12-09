@@ -272,16 +272,25 @@
       "title": "Hopper",
       "source": "github",
       "repo": "Hopper",
-      "icon": "🐸",
+      "icon": "🌕",
       "tags": [
-        "arcade"
+        "3d",
+        "first-person",
+        "flight sim",
+        "lander",
+        "physics",
+        "space",
+        "browser",
+        "mobile",
+        "single-player"
       ],
       "version": "1.0.0",
       "status": "beta",
       "added": "2026-12-09",
       "updated": "2026-12-09",
-      "desc": "Edit me: one-line description.",
-      "play": "https://alma92350.github.io/Hopper/"
+      "desc": "Hopper is a first-person 3D lander game. Fly a rocket hopper to safe landings and cargo deliveries across the Moon, Mars, an asteroid, an ocean world, an ice moon, Venus and a gas giant.",
+      "play": "https://alma92350.github.io/Hopper/",
+      "blurb": "HOPPER is a first-person 3D lander. Take the controls of a rocket hopper and fight gravity, wind, lightning and ice to put it down softly on the pad. Fly 14 missions across 7 worlds, from the airless Moon to the crushing clouds of a gas giant. Land precisely, haul cargo from pad to pad, dodge geysers and storms, and earn credits to buy new hoppers and upgrade engines, tanks, gyros and legs. Four difficulty levels, a daily challenge, keyboard, gamepad and touch controls, synthesised sound and music, and a French translation. It runs in the browser with nothing to install."
     }
   ]
 }

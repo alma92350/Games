@@ -70,6 +70,7 @@ function card(g) {
     <div class="badges">${f === 'new' ? '<span class="badge pulse">NEW</span>' : f === 'upd' ? '<span class="badge upd">UPDATED</span>' : ''}</div>
     ${r ? `<a class="src-link" href="${esc(r)}" target="_blank" rel="noopener" title="Source code">&lt;/&gt;</a>` : ''}
     <div class="body"><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p>
+      ${g.blurb ? `<button class="more" aria-expanded="false">More ▾</button><div class="blurb" hidden>${esc(g.blurb)}</div>` : ''}
       <div class="meta"><span class="status-pill" style="--c:${st[1]}">${esc(st[0])}</span>
         <span class="tag">v${esc(g.version || '?')}</span><span class="src">${SRC[g.source] || g.source}</span></div>
       <div class="meta">Updated: ${esc(fmtDate(lastUpdate(g)))}</div>
@@ -110,7 +111,9 @@ async function init() {
   $('#q').oninput = e => { state.q = e.target.value; render(); };
   $('#sort').onchange = e => { state.sort = e.target.value; render(); };
   $('#markSeen').onclick = () => markSeen();
-  document.body.addEventListener('click', e => { const a = e.target.closest('[data-id]'); if (a) setTimeout(() => markSeen([a.dataset.id]), 300); });
+  document.body.addEventListener('click', e => {
+    const m = e.target.closest('.more');
+    if (m) { const b = m.nextElementSibling, open = b.hidden; b.hidden = !open; m.setAttribute('aria-expanded', open); m.textContent = open ? 'Less ▴' : 'More ▾'; return; } const a = e.target.closest('[data-id]'); if (a) setTimeout(() => markSeen([a.dataset.id]), 300); });
   render(); badge();
 }
 async function refresh() {
