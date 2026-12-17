@@ -70,11 +70,11 @@ function card(g) {
     <div class="badges">${f === 'new' ? '<span class="badge pulse">NEW</span>' : f === 'upd' ? '<span class="badge upd">UPDATED</span>' : ''}</div>
     ${r ? `<a class="src-link" href="${esc(r)}" target="_blank" rel="noopener" title="Source code">&lt;/&gt;</a>` : ''}
     <div class="body"><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p>
-      ${g.blurb ? `<button class="more" aria-expanded="false">More ▾</button><div class="blurb" hidden>${esc(g.blurb)}</div>` : ''}
+      <button class="more" data-more="${esc(g.id)}">Details</button>
       <div class="meta"><span class="status-pill" style="--c:${st[1]}">${esc(st[0])}</span>
         <span class="tag">v${esc(g.version || '?')}</span><span class="src">${SRC[g.source] || g.source}</span></div>
       <div class="meta">Updated: ${esc(fmtDate(lastUpdate(g)))}</div>
-      <div class="meta">${(g.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <div class="meta tagrow">${(g.tags || []).slice(0, 3).map(t => `<span class="tag">${esc(t)}</span>`).join('')}${(g.tags || []).length > 3 ? `<span class="tag">+${g.tags.length - 3}</span>` : ''}</div>
     </div></article>`;
 }
 
@@ -93,9 +93,27 @@ function render() {
   w.hidden = !fresh.length;
   w.innerHTML = fresh.length ? `<h3>What's new</h3>` + fresh.map(g => `<a href="${esc(playUrl(g))}" data-id="${esc(g.id)}" target="_blank" rel="noopener">${esc(g.icon || '🎮')} ${esc(g.title)} — ${flag(g) === 'new' ? 'new game' : 'updated to v' + esc(g.version || '?')}</a>`).join('') : '';
 }
-function chips(el, items, key) {
-  el.innerHTML = ['all', ...items].map(v => `<button class="chip" aria-pressed="${state[key] === v}" data-v="${esc(v)}">${v === 'all' ? 'All' : esc(SRC[v] || v)}</button>`).join('');
-  el.onclick = e => { const b = e.target.closest('.chip'); if (!b) return; state[key] = b.dataset.v; chips(el, items, key); render(); };
+function openDetails(id) {
+  const g = games.find(x => x.id === id), d = $('#details'), st = STATUS[g.status] || [g.status || '—'];
+  const r = repoUrl(g);
+  d.innerHTML = `<form method="dialog"><button class="x" aria-label="Close">✕</button></form>
+    <h2>${esc(g.icon || '🎮')} ${esc(g.title)}</h2>
+    <div class="meta"><span class="status-pill" style="--c:${(STATUS[g.status] || [0, '#8f96b8'])[1]}">${esc(st[0])}</span><span class="tag">v${esc(g.version || '?')}</span><span class="src">${SRC[g.source] || g.source}</span><span>Updated: ${esc(fmtDate(lastUpdate(g)))}</span></div>
+    <p>${esc(g.desc)}</p>${g.blurb ? `<div class="blurb">${esc(g.blurb)}</div>` : ''}
+    <div class="meta">${(g.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="dact"><a class="btn primary" href="${esc(playUrl(g))}" data-id="${esc(g.id)}" target="_blank" rel="noopener">▶ Play</a>${r ? `<a class="btn" href="${esc(r)}" target="_blank" rel="noopener">Source</a>` : ''}</div>`;
+  d.showModal();
+}
+function chips(el, items, key, limit = Infinity) {
+  const all = items; let shown = items;
+  const collapsed = items.length > limit && !el.dataset.open;
+  if (collapsed) shown = [...items.slice(0, limit), ...(items.includes(state[key]) && !items.slice(0, limit).includes(state[key]) ? [state[key]] : [])];
+  el.innerHTML = ['all', ...shown].map(v => `<button class="chip" aria-pressed="${state[key] === v}" data-v="${esc(v)}">${v === 'all' ? 'All' : esc(SRC[v] || v)}</button>`).join('') + (items.length > limit ? `<button class="chip" data-toggle>${collapsed ? `+${items.length - limit} more` : 'Less'}</button>` : '');
+  el.onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    if ('toggle' in b.dataset) { el.dataset.open = collapsed ? '1' : ''; return chips(el, all, key, limit); }
+    state[key] = b.dataset.v; chips(el, all, key, limit); render();
+  };
 }
 
 async function init() {
@@ -107,13 +125,14 @@ async function init() {
   if (first) games.forEach(g => { if (!isRecent(g)) seen[g.id] = sig(g); }); // first visit: baseline, except games added in the last 14 days
   save(LS.seen, seen); persist();
   chips($('#sources'), [...new Set(games.map(g => g.source))], 'src');
-  chips($('#tags'), [...new Set(games.flatMap(g => g.tags || []))].sort(), 'tag');
+  const cnt = {}; games.forEach(g => (g.tags || []).forEach(t => cnt[t] = (cnt[t] || 0) + 1));
+  chips($('#tags'), Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b)), 'tag', 10);
   $('#q').oninput = e => { state.q = e.target.value; render(); };
   $('#sort').onchange = e => { state.sort = e.target.value; render(); };
   $('#markSeen').onclick = () => markSeen();
   document.body.addEventListener('click', e => {
-    const m = e.target.closest('.more');
-    if (m) { const b = m.nextElementSibling, open = b.hidden; b.hidden = !open; m.setAttribute('aria-expanded', open); m.textContent = open ? 'Less ▴' : 'More ▾'; return; } const a = e.target.closest('[data-id]'); if (a) setTimeout(() => markSeen([a.dataset.id]), 300); });
+    const m = e.target.closest('[data-more]');
+    if (m) return openDetails(m.dataset.more); const a = e.target.closest('[data-id]'); if (a) setTimeout(() => markSeen([a.dataset.id]), 300); });
   render(); badge();
 }
 async function refresh() {
