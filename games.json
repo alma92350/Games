@@ -327,17 +327,28 @@
     },
     {
       "id": "langque-v1",
-      "title": "LangQue v1",
+      "title": "Làng Quê",
       "source": "github",
       "repo": "LangQue-v1",
-      "icon": "🗣️",
-      "tags": [],
-      "version": "1.0.0",
+      "icon": "🌾",
+      "tags": [
+        "game",
+        "life-sim",
+        "cozy",
+        "farming",
+        "vietnam",
+        "browser",
+        "mobile",
+        "offline",
+        "pwa"
+      ],
+      "version": "0.9.0",
       "status": "beta",
       "added": "2026-12-24",
       "updated": "2026-12-24",
-      "desc": "Edit me: one-line description.",
-      "play": "https://alma92350.github.io/LangQue-v1/"
+      "desc": "A quiet life sim in four villages of rural Vietnam. Farm, fish, craft, sketch and trade with neighbours. Installable and plays offline.",
+      "play": "https://alma92350.github.io/LangQue-v1/",
+      "blurb": "Make a slow, quiet home in rural Vietnam. Choose the Mekong Delta, Hạ Long Bay, Sa Pa or Huế, and travel to the others later.\n• Grow rice and vegetables, fish, and gather from trees and reeds\n• Learn local crafts: woodblock prints, silk painting, stitched cloth and lacquer\n• Sit down, sketch the scenery, then keep, sell or rework your drawings\n• Help your neighbours and trade with them\n• Plays in the browser on phone or computer, and offline once installed\n\nBeta: cultural and language reviews are still in progress."
     }
   ]
 }
