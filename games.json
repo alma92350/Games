@@ -324,6 +324,20 @@
       "desc": "Fly a hot-air balloon up to a flying frigate across France, the Alps, the Atlantic, the Andes, the Grand Canyon and all the way to Vladivostok.",
       "play": "https://alma92350.github.io/Zeppelin/",
       "blurb": "A colourful top-down airship shooter with a humanitarian side. Shoot, bomb, board pirate airships, rescue villagers, drop supplies, fight fires and refuel in mid-air. 10 regions, 55 missions and 10 bosses, with procedural graphics and music. Plays in the browser on PC and phone.\n\nYou start with a humble hot-air balloon and work up through seven airship generations to a flying frigate.\n• Missions: patrols, convoy escorts, bombing runs, supply drops, flood and quake evacuations, wildfire fighting, recon photography, ring races, balloon rescues and boarding raids.\n• Encounters: friendly and hostile aircraft, balloons, other airships and flocks of birds. Avoid, help, fight or board them.\n• Progression: collect stars and bonus pickups, then spend them in the workshop on guns, armour, fuel and gas, and on cosmetics.\n• Two campaigns: a World tour of France, the Alps, the Atlantic, the Andes and the Grand Canyon, then the Eurasia Expedition through Germany, Poland, Russia and Siberia to Vladivostok.\n• Controls: French AZERTY keys by default (remappable), arrow keys, mouse, touch screen and gamepad.\n• Accessibility: colour-blind shape markers, a flash limiter and reduced-motion mode.\n• Technical: all art and music are generated in code, with adaptive music and sound effects. Installs as an offline-capable web app. No downloads, no ads, no account.\n\nGenre: arcade / scrolling shooter. Platforms: web, desktop and mobile browsers. Languages: French (default) and English (add ?lang=en to the URL)."
+    },
+    {
+      "id": "langque-v1",
+      "title": "LangQue v1",
+      "source": "github",
+      "repo": "LangQue-v1",
+      "icon": "🗣️",
+      "tags": [],
+      "version": "1.0.0",
+      "status": "beta",
+      "added": "2026-12-24",
+      "updated": "2026-12-24",
+      "desc": "Edit me: one-line description.",
+      "play": "https://alma92350.github.io/LangQue-v1/"
     }
   ]
 }
