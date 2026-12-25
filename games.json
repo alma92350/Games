@@ -349,6 +349,27 @@
       "desc": "A quiet life sim in four villages of rural Vietnam. Farm, fish, craft, sketch and trade with neighbours. Installable and plays offline.",
       "play": "https://alma92350.github.io/LangQue-v1/",
       "blurb": "Make a slow, quiet home in rural Vietnam. Choose the Mekong Delta, Hạ Long Bay, Sa Pa or Huế, and travel to the others later.\n• Grow rice and vegetables, fish, and gather from trees and reeds\n• Learn local crafts: woodblock prints, silk painting, stitched cloth and lacquer\n• Sit down, sketch the scenery, then keep, sell or rework your drawings\n• Help your neighbours and trade with them\n• Plays in the browser on phone or computer, and offline once installed\n\nBeta: cultural and language reviews are still in progress."
+    },
+    {
+      "id": "sandsea-pinball",
+      "title": "Sandsea Pinball",
+      "source": "local",
+      "path": "sandsea-pinball",
+      "icon": "🪐",
+      "tags": [
+        "pinball",
+        "arcade",
+        "desert",
+        "browser",
+        "mobile",
+        "single-player"
+      ],
+      "version": "1.0.0",
+      "status": "beta",
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "desc": "A browser pinball game on an original desert planet with a giant sand wyrm. Four levels unlocked by score.",
+      "blurb": "Flip the ball, light the W-Y-R-M lanes to wake the sand wyrm, then shoot its maw for a jackpot. Four levels unlock by score: The Dune Sea, Ember Fields, Storm Reach (the wind pushes the ball) and Wyrm's Hollow (heavier sand, and the maw moves). Synthesized sound effects. Play with the keyboard (← → or Z and /, hold Space to launch, N to nudge) or on touch screens."
     }
   ]
 }
