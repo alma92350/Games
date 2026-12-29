@@ -149,7 +149,7 @@ function announce(list) {
   const txt = list.map(g => (flag(g) === 'new' ? 'New game: ' : 'Updated: ') + g.title).join(' · ');
   const t = $('#toast'); t.hidden = false; t.textContent = '🎮 ' + txt; setTimeout(() => t.hidden = true, 8000);
   if ('Notification' in window && Notification.permission === 'granted')
-    navigator.serviceWorker.ready.then(r => r.showNotification('Games Hub', { body: txt, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'games-hub' }));
+    navigator.serviceWorker.ready.then(r => r.showNotification('Games Hub', { body: txt, icon: 'icons/hub-192.png', badge: 'icons/hub-192.png', tag: 'games-hub' }));
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(() => { if (!document.hidden) refresh(); }, 10 * 6e4);
