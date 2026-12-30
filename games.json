@@ -78,22 +78,6 @@
       "play": "https://alma92350.github.io/megabonk/"
     },
     {
-      "id": "spacecities",
-      "title": "SpaceCities",
-      "source": "github",
-      "repo": "SpaceCities",
-      "icon": "🏙️",
-      "tags": [
-        "space",
-        "management"
-      ],
-      "version": "1.0.0",
-      "desc": "Edit me: one-line description.",
-      "status": "beta",
-      "updated": "2026-09-12",
-      "play": "https://alma92350.github.io/SpaceCities/"
-    },
-    {
       "id": "3d-spaceexploration-rts",
       "title": "3D Space Exploration RTS",
       "source": "github",
