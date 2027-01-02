@@ -376,6 +376,28 @@
       "play": "https://alma92350.github.io/CatTe/",
       "desc": "The Vietnamese six-card game Cat Te (Catte). Win a trick in the first four rounds to survive, then take the last card.",
       "blurb": "Sit down on the woven mat against 1 to 5 computer players.\n• Rounds 1 to 4: win at least one trick or you are out. Only winning cards stay face up, so remember the rest.\n• Round 5: everyone shows their fifth card, with the final one hidden underneath.\n• Last card: the round 5 winner turns theirs over first, then everyone else. The highest card of the suit led wins.\n• Three difficulty levels. The computer players never look at hidden cards.\n• Hints that explain why a move is good\n• House rules for round 5 and instant-win hands\n• English and Vietnamese, with mouse, touch or keyboard"
+    },
+    {
+      "id": "catte-online",
+      "title": "Cát Tê Online",
+      "source": "github",
+      "repo": "CatTe-OL",
+      "icon": "🎴",
+      "tags": [
+        "cards",
+        "multiplayer",
+        "online",
+        "vietnam",
+        "browser",
+        "mobile"
+      ],
+      "version": "1.0.0",
+      "status": "beta",
+      "added": "2027-01-02",
+      "updated": "2027-01-02",
+      "play": "https://catte-ol.thanh92.workers.dev/",
+      "desc": "Play the Vietnamese card game Cat Te online with up to six friends. Computer players fill the empty seats.",
+      "blurb": "Create a table, share its five-letter code or link, and play together from phones or computers. No account needed.\n• Up to six people at a table, with computer players in the empty seats\n• Friends can join mid-match and take over a computer player's seat\n• If someone drops out, the computer plays for them until they return\n• The host picks the difficulty, time per turn and house rules\n• Hints, quick phrases, English and Vietnamese"
     }
   ]
 }
