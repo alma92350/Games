@@ -354,6 +354,27 @@
       "updated": "2026-12-25",
       "desc": "A browser pinball game on an original desert planet with a giant sand wyrm. Four levels unlocked by score.",
       "blurb": "Flip the ball, light the W-Y-R-M lanes to wake the sand wyrm, then shoot its maw for a jackpot. Four levels unlock by score: The Dune Sea, Ember Fields, Storm Reach (the wind pushes the ball) and Wyrm's Hollow (heavier sand, and the maw moves). Synthesized sound effects. Play with the keyboard (← → or Z and /, hold Space to launch, N to nudge) or on touch screens."
+    },
+    {
+      "id": "catte",
+      "title": "Cát Tê",
+      "source": "local",
+      "path": "catte",
+      "icon": "🎴",
+      "tags": [
+        "cards",
+        "classic",
+        "vietnam",
+        "browser",
+        "mobile",
+        "single-player"
+      ],
+      "version": "1.0.0",
+      "status": "beta",
+      "added": "2027-01-02",
+      "updated": "2027-01-02",
+      "desc": "The Vietnamese six-card game Cat Te (Catte). Win a trick in the first four rounds to survive, then take the last card.",
+      "blurb": "Sit down on the woven mat against 1 to 5 computer players.\n• Rounds 1 to 4: win at least one trick or you are out. Only winning cards stay face up, so remember the rest.\n• Round 5: lay your last two cards together, the final one hidden underneath.\n• Last card: the round 5 winner turns theirs over first, then everyone else. The highest card of the suit led wins.\n• Three difficulty levels. The computer players never look at hidden cards.\n• Hints that explain why a move is good\n• House rules for round 5 and instant-win hands\n• English and Vietnamese, with mouse, touch or keyboard"
     }
   ]
 }
